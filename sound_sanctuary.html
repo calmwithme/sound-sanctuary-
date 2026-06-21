@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sound Sanctuary — The Overthinking Emergency Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0D0D1A;
+    --bg2:       #13132A;
+    --bg3:       #1A1A35;
+    --lav:       #A78BFA;
+    --lav-dim:   #6D4DC8;
+    --lav-glow:  rgba(167,139,250,0.15);
+    --mint:      #6EE7B7;
+    --mint-dim:  #34B98B;
+    --blush:     #F9A8D4;
+    --blush-dim: #E879A0;
+    --amber:     #FCD34D;
+    --sky:       #7DD3FC;
+    --text:      #E2E0F0;
+    --text-dim:  #8B87AA;
+    --card:      rgba(255,255,255,0.04);
+    --border:    rgba(167,139,250,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── STARS ── */
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(1px 1px at 10% 15%, rgba(167,139,250,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 8%,  rgba(110,231,183,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 65%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 25%, rgba(249,168,212,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 82% 55%, rgba(167,139,250,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 75%, rgba(110,231,183,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 80%, rgba(249,168,212,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 5%  50%, rgba(167,139,250,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 45% 30%, rgba(110,231,183,0.25) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 70%, rgba(167,139,250,0.3) 0%, transparent 100%);
+  }
+
+  /* ── LAYOUT ── */
+  .page { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 80px 24px 60px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lav);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--lav);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--lav-glow);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--lav);
+    font-weight: 500;
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--mint);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  /* ── INTRO NOTE ── */
+  .intro-note {
+    max-width: 600px;
+    margin: 0 auto 56px;
+    padding: 20px 28px;
+    background: rgba(110,231,183,0.06);
+    border: 1px solid rgba(110,231,183,0.2);
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dim);
+    text-align: center;
+  }
+
+  .intro-note strong { color: var(--mint); }
+
+  /* ── SECTION LABEL ── */
+  .section-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 100px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+    padding-left: 4px;
+  }
+
+  /* ── SOUND CARDS ── */
+  .sound-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .sound-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sound-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-color, var(--lav)), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .sound-card.playing { border-color: var(--accent-color, var(--lav)); background: rgba(255,255,255,0.06); }
+  .sound-card.playing::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    background: var(--icon-bg, rgba(167,139,250,0.12));
+    border: 1px solid var(--icon-border, rgba(167,139,250,0.25));
+  }
+
+  .card-meta { flex: 1; }
+
+  .card-tool {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-color, var(--lav));
+    margin-bottom: 4px;
+  }
+
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .card-freq {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-dim);
+    margin-bottom: 22px;
+  }
+
+  /* ── WAVEFORM ── */
+  .waveform {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 32px;
+    margin-bottom: 20px;
+  }
+
+  .wave-bar {
+    flex: 1;
+    border-radius: 3px;
+    background: var(--accent-color, var(--lav));
+    opacity: 0.25;
+    height: 4px;
+    transition: height 0.1s, opacity 0.1s;
+  }
+
+  .sound-card.playing .wave-bar {
+    opacity: 0.7;
+    animation: wave-anim var(--speed, 0.8s) ease-in-out infinite alternate;
+  }
+
+  .wave-bar:nth-child(1)  { --speed: 0.9s; animation-delay: 0.0s; }
+  .wave-bar:nth-child(2)  { --speed: 0.7s; animation-delay: 0.1s; }
+  .wave-bar:nth-child(3)  { --speed: 1.1s; animation-delay: 0.2s; }
+  .wave-bar:nth-child(4)  { --speed: 0.6s; animation-delay: 0.05s; }
+  .wave-bar:nth-child(5)  { --speed: 0.8s; animation-delay: 0.15s; }
+  .wave-bar:nth-child(6)  { --speed: 1.0s; animation-delay: 0.25s; }
+  .wave-bar:nth-child(7)  { --speed: 0.75s;animation-delay: 0.1s; }
+  .wave-bar:nth-child(8)  { --speed: 0.9s; animation-delay: 0.0s; }
+  .wave-bar:nth-child(9)  { --speed: 0.65s;animation-delay: 0.2s; }
+  .wave-bar:nth-child(10) { --speed: 1.1s; animation-delay: 0.05s; }
+  .wave-bar:nth-child(11) { --speed: 0.8s; animation-delay: 0.15s; }
+  .wave-bar:nth-child(12) { --speed: 0.7s; animation-delay: 0.1s; }
+  .wave-bar:nth-child(13) { --speed: 0.95s;animation-delay: 0.25s; }
+  .wave-bar:nth-child(14) { --speed: 0.85s;animation-delay: 0.0s; }
+  .wave-bar:nth-child(15) { --speed: 1.0s; animation-delay: 0.1s; }
+  .wave-bar:nth-child(16) { --speed: 0.7s; animation-delay: 0.2s; }
+  .wave-bar:nth-child(17) { --speed: 0.9s; animation-delay: 0.05s; }
+  .wave-bar:nth-child(18) { --speed: 0.8s; animation-delay: 0.15s; }
+  .wave-bar:nth-child(19) { --speed: 0.65s;animation-delay: 0.1s; }
+  .wave-bar:nth-child(20) { --speed: 1.05s;animation-delay: 0.0s; }
+
+  @keyframes wave-anim {
+    from { height: 3px; }
+    to   { height: 28px; }
+  }
+
+  /* ── CONTROLS ── */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .btn-play {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    background: var(--accent-color, var(--lav));
+    color: #fff;
+    flex-shrink: 0;
+    transition: transform 0.15s, opacity 0.15s, box-shadow 0.3s;
+    box-shadow: 0 0 0 0 var(--accent-color, var(--lav));
+  }
+
+  .btn-play:hover { transform: scale(1.07); opacity: 0.92; }
+
+  .sound-card.playing .btn-play {
+    box-shadow: 0 0 0 6px rgba(167,139,250,0.18);
+    animation: play-pulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes play-pulse {
+    0%, 100% { box-shadow: 0 0 0 0px rgba(167,139,250,0.3); }
+    50%       { box-shadow: 0 0 0 10px rgba(167,139,250,0.0); }
+  }
+
+  .volume-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .vol-icon { font-size: 14px; color: var(--text-dim); }
+
+  .vol-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.1);
+    outline: none;
+    cursor: pointer;
+  }
+
+  .vol-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent-color, var(--lav));
+    cursor: pointer;
+  }
+
+  .timer-display {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+    min-width: 40px;
+    text-align: right;
+  }
+
+  /* ── DURATION CHIPS ── */
+  .duration-chips {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .chip:hover, .chip.active {
+    border-color: var(--accent-color, var(--lav));
+    color: var(--accent-color, var(--lav));
+    background: var(--lav-glow);
+  }
+
+  /* ── HEADPHONE NOTE ── */
+  .headphone-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ── SCIENCE NOTE ── */
+  .science-section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .science-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .science-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .science-card .freq { font-family: 'DM Serif Display', serif; font-size: 22px; color: #fff; margin-bottom: 4px; }
+  .science-card .sci-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--lav); margin-bottom: 8px; font-weight: 600; }
+  .science-card p { font-size: 12.5px; line-height: 1.6; color: var(--text-dim); }
+
+  /* ── FOOTER ── */
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 32px;
+  }
+
+  footer a { color: var(--lav); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 520px) {
+    .hero { padding: 56px 20px 40px; }
+    .sound-card { padding: 22px 18px 18px; }
+    .card-top { gap: 14px; }
+    .card-title { font-size: 17px; }
+    .btn-play { width: 44px; height: 44px; font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wave-bar, .dot, .btn-play { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-eyebrow">The Overthinking Emergency Kit</p>
+    <h1>Your <em>Sound Sanctuary</em></h1>
+    <p class="hero-sub">
+      Five audio tools matched to each step of your kit.
+      When the spiral starts, press play — your nervous system will do the rest.
+    </p>
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Binaural frequencies · No ads · No account needed
+    </div>
+  </div>
+
+  <!-- INTRO NOTE -->
+  <div class="intro-note" style="max-width:600px; margin: 0 auto 56px; padding: 20px 28px;">
+    <strong>🎧 Use headphones for best results</strong> — especially for binaural beats,
+    which need a slightly different frequency in each ear to guide your brainwaves.
+    Normal speakers still help with relaxation, just with less of the frequency effect.
+    Keep the volume comfortable and low.
+  </div>
+
+  <!-- SOUND CARDS -->
+  <div class="section-wrap">
+    <p class="section-label">Five sounds · One for each tool in your kit</p>
+
+    <div class="sound-grid" id="soundGrid">
+
+      <!-- CARD 1 -->
+      <div class="sound-card" id="card0"
+           style="--accent-color:#A78BFA; --icon-bg:rgba(167,139,250,0.12); --icon-border:rgba(167,139,250,0.3);">
+        <div class="card-top">
+          <div class="card-icon">🧠</div>
+          <div class="card-meta">
+            <div class="card-tool">Tool 1 · Brain Dump</div>
+            <div class="card-title">Mind Release</div>
+            <div class="card-freq">Alpha waves · 10 Hz · 432 Hz base</div>
+          </div>
+        </div>
+        <p class="card-desc">
+          Gentle alpha waves (10 Hz) ease your brain from active Beta "worry mode" into
+          relaxed Alpha state — the sweet spot for writing out your thoughts without judgment.
+          Play this while you do your Brain Dump.
+        </p>
+        <div class="waveform" id="wave0">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="controls">
+          <button class="btn-play" onclick="toggleSound(0)" id="btn0" aria-label="Play Mind Release">▶</button>
+          <div class="volume-wrap">
+            <span class="vol-icon">🔈</span>
+            <input type="range" class="vol-slider" min="0" max="1" step="0.01" value="0.5"
+                   oninput="setVolume(0, this.value)" style="accent-color:#A78BFA"/>
+            <span class="vol-icon">🔊</span>
+          </div>
+          <div class="timer-display" id="timer0">0:00</div>
+        </div>
+        <div class="duration-chips">
+          <button class="chip active" onclick="setDuration(0,2,'this')">2 min</button>
+          <button class="chip" onclick="setDuration(0,5,'this')">5 min</button>
+          <button class="chip" onclick="setDuration(0,10,'this')">10 min</button>
+          <button class="chip" onclick="setDuration(0,0,'this')">∞ Loop</button>
+        </div>
+        <div class="headphone-note">🎧 Headphones recommended for full effect</div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="sound-card" id="card1"
+           style="--accent-color:#6EE7B7; --icon-bg:rgba(110,231,183,0.1); --icon-border:rgba(110,231,183,0.25); --lav-glow:rgba(110,231,183,0.1);">
+        <div class="card-top">
+          <div class="card-icon">🌀</div>
+          <div class="card-meta">
+            <div class="card-tool">Tool 2 · Spiral Breaker</div>
+            <div class="card-title">Loop Interrupt</div>
+            <div class="card-freq">Theta waves · 6 Hz · Grounding tone</div>
+          </div>
+        </div>
+        <p class="card-desc">
+          Theta at 6 Hz is the "floating" frequency — deep enough to quiet the "monkey mind"
+          but not so deep that you fall asleep. Use this while answering the Spiral Breaker
+          questions. It slows the loop so you can think clearly.
+        </p>
+        <div class="waveform" id="wave1">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="controls">
+          <button class="btn-play" onclick="toggleSound(1)" id="btn1" aria-label="Play Loop Interrupt" style="background:#6EE7B7; color:#0D1F18;">▶</button>
+          <div class="volume-wrap">
+            <span class="vol-icon">🔈</span>
+            <input type="range" class="vol-slider" min="0" max="1" step="0.01" value="0.5"
+                   oninput="setVolume(1, this.value)" style="accent-color:#6EE7B7"/>
+            <span class="vol-icon">🔊</span>
+          </div>
+          <div class="timer-display" id="timer1">0:00</div>
+        </div>
+        <div class="duration-chips">
+          <button class="chip active" onclick="setDuration(1,3,'this')" style="--border:rgba(110,231,183,0.3);">3 min</button>
+          <button class="chip" onclick="setDuration(1,5,'this')">5 min</button>
+          <button class="chip" onclick="setDuration(1,10,'this')">10 min</button>
+          <button class="chip" onclick="setDuration(1,0,'this')">∞ Loop</button>
+        </div>
+        <div class="headphone-note">🎧 Headphones recommended for full binaural effect</div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="sound-card" id="card2"
+           style="--accent-color:#7DD3FC; --icon-bg:rgba(125,211,252,0.1); --icon-border:rgba(125,211,252,0.25); --lav-glow:rgba(125,211,252,0.1);">
+        <div class="card-top">
+          <div class="card-icon">🫁</div>
+          <div class="card-meta">
+            <div class="card-tool">Tool 3 · Body Reset</div>
+            <div class="card-title">Breath Pacer</div>
+            <div class="card-freq">4-7-8 Rhythm · Ocean tone · 432 Hz</div>
+          </div>
+        </div>
+        <p class="card-desc">
+          A soft pulsing tone that guides your 4-7-8 breathing: gentle rise on inhale,
+          held sustained note, slow fade on exhale. Let the sound be your timer —
+          no need to count. Your nervous system will follow the rhythm automatically.
+        </p>
+        <div class="waveform" id="wave2">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="controls">
+          <button class="btn-play" onclick="toggleSound(2)" id="btn2" aria-label="Play Breath Pacer" style="background:#7DD3FC; color:#0D1F2A;">▶</button>
+          <div class="volume-wrap">
+            <span class="vol-icon">🔈</span>
+            <input type="range" class="vol-slider" min="0" max="1" step="0.01" value="0.5"
+                   oninput="setVolume(2, this.value)" style="accent-color:#7DD3FC"/>
+            <span class="vol-icon">🔊</span>
+          </div>
+          <div class="timer-display" id="timer2">0:00</div>
+        </div>
+        <div class="duration-chips">
+          <button class="chip active" onclick="setDuration(2,4,'this')">4 rounds (~2 min)</button>
+          <button class="chip" onclick="setDuration(2,8,'this')">8 rounds (~4 min)</button>
+          <button class="chip" onclick="setDuration(2,0,'this')">∞ Loop</button>
+        </div>
+        <div class="headphone-note">🔊 Works on speakers too — the rhythm is the key element</div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="sound-card" id="card3"
+           style="--accent-color:#F9A8D4; --icon-bg:rgba(249,168,212,0.1); --icon-border:rgba(249,168,212,0.25); --lav-glow:rgba(249,168,212,0.1);">
+        <div class="card-top">
+          <div class="card-icon">📦</div>
+          <div class="card-meta">
+            <div class="card-tool">Tool 4 · Tomorrow Box</div>
+            <div class="card-title">Safe Containment</div>
+            <div class="card-freq">528 Hz · Cortisol reduction · Soft rain</div>
+          </div>
+        </div>
+        <p class="card-desc">
+          528 Hz is associated with cortisol reduction and a feeling of emotional safety.
+          Layered with gentle pink noise, this sound creates a sense of containment —
+          the audio equivalent of closing a lid on the worry box. Play while you write in yours.
+        </p>
+        <div class="waveform" id="wave3">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="controls">
+          <button class="btn-play" onclick="toggleSound(3)" id="btn3" aria-label="Play Safe Containment" style="background:#F9A8D4; color:#2D0A1A;">▶</button>
+          <div class="volume-wrap">
+            <span class="vol-icon">🔈</span>
+            <input type="range" class="vol-slider" min="0" max="1" step="0.01" value="0.5"
+                   oninput="setVolume(3, this.value)" style="accent-color:#F9A8D4"/>
+            <span class="vol-icon">🔊</span>
+          </div>
+          <div class="timer-display" id="timer3">0:00</div>
+        </div>
+        <div class="duration-chips">
+          <button class="chip active" onclick="setDuration(3,5,'this')">5 min</button>
+          <button class="chip" onclick="setDuration(3,15,'this')">15 min</button>
+          <button class="chip" onclick="setDuration(3,30,'this')">30 min</button>
+          <button class="chip" onclick="setDuration(3,0,'this')">∞ Sleep</button>
+        </div>
+        <div class="headphone-note">🎧 Best with headphones · also great as sleep background</div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="sound-card" id="card4"
+           style="--accent-color:#FCD34D; --icon-bg:rgba(252,211,77,0.1); --icon-border:rgba(252,211,77,0.25); --lav-glow:rgba(252,211,77,0.1);">
+        <div class="card-top">
+          <div class="card-icon">🌙</div>
+          <div class="card-meta">
+            <div class="card-tool">Tool 5 · Wind-Down Ritual</div>
+            <div class="card-title">Deep Sleep Drift</div>
+            <div class="card-freq">Delta waves · 2 Hz · Dreamscape tone</div>
+          </div>
+        </div>
+        <p class="card-desc">
+          Delta at 2 Hz is the frequency of deep, dreamless sleep. This is the sound
+          to fall asleep to — not to stay alert. Put it on after your checklist,
+          close your eyes, and let your body follow it all the way down.
+        </p>
+        <div class="waveform" id="wave4">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="controls">
+          <button class="btn-play" onclick="toggleSound(4)" id="btn4" aria-label="Play Deep Sleep Drift" style="background:#FCD34D; color:#1A1400;">▶</button>
+          <div class="volume-wrap">
+            <span class="vol-icon">🔈</span>
+            <input type="range" class="vol-slider" min="0" max="1" step="0.01" value="0.4"
+                   oninput="setVolume(4, this.value)" style="accent-color:#FCD34D"/>
+            <span class="vol-icon">🔊</span>
+          </div>
+          <div class="timer-display" id="timer4">0:00</div>
+        </div>
+        <div class="duration-chips">
+          <button class="chip active" onclick="setDuration(4,30,'this')">30 min</button>
+          <button class="chip" onclick="setDuration(4,60,'this')">60 min</button>
+          <button class="chip" onclick="setDuration(4,0,'this')">∞ All night</button>
+        </div>
+        <div class="headphone-note">🎧 Headphones highly recommended · keep volume low</div>
+      </div>
+
+    </div><!-- /sound-grid -->
+  </div><!-- /section-wrap -->
+
+  <!-- SCIENCE SECTION -->
+  <div class="science-section">
+    <p class="section-label">The science behind the sounds</p>
+    <div class="science-grid">
+      <div class="science-card">
+        <div class="sci-label">Alpha · 8–12 Hz</div>
+        <div class="freq">10 Hz</div>
+        <p>Relaxed alertness. Reduces anxiety without drowsiness. Ideal for the thinking tools.</p>
+      </div>
+      <div class="science-card">
+        <div class="sci-label">Theta · 4–8 Hz</div>
+        <div class="freq">6 Hz</div>
+        <p>Deep calm. Quiets the "monkey mind." The frequency of meditation and flow.</p>
+      </div>
+      <div class="science-card">
+        <div class="sci-label">Delta · 0.5–4 Hz</div>
+        <div class="freq">2 Hz</div>
+        <p>Deep sleep. Lowest waking frequencies. Promotes genuine rest and recovery.</p>
+      </div>
+      <div class="science-card">
+        <div class="sci-label">Solfeggio</div>
+        <div class="freq">528 Hz</div>
+        <p>Associated with cortisol reduction in small studies. A warm, emotionally settling tone.</p>
+      </div>
+      <div class="science-card">
+        <div class="sci-label">Concert pitch</div>
+        <div class="freq">432 Hz</div>
+        <p>Slightly below standard 440 Hz. Many listeners report it sounds warmer and calmer.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Part of <strong>The Overthinking Emergency Kit</strong> · Sound Sanctuary</p>
+    <p style="margin-top:8px;">
+      These sounds are self-help tools, not medical treatment.
+      If anxiety significantly affects your daily life, please reach out to a qualified professional.
+    </p>
+    <p style="margin-top:8px; opacity:0.6;">© 2026 · Made with care for the nights that are hard.</p>
+  </footer>
+
+</div><!-- /page -->
+
+<script>
+// ── WEB AUDIO ENGINE ────────────────────────────────────────────
+let audioCtx = null;
+
+function getCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+// Sound definitions
+const SOUNDS = [
+  // 0 · Mind Release · Alpha 10Hz · 432Hz base
+  { beatFreq: 10, baseFreq: 432, noiseType: 'pink', noiseGain: 0.04,
+    toneGain: 0.18, filterFreq: 600, waveform: 'sine' },
+  // 1 · Loop Interrupt · Theta 6Hz · 396Hz base
+  { beatFreq: 6, baseFreq: 396, noiseType: 'brown', noiseGain: 0.05,
+    toneGain: 0.16, filterFreq: 400, waveform: 'sine' },
+  // 2 · Breath Pacer · 4-7-8 pulse · 432Hz
+  { beatFreq: null, baseFreq: 432, noiseType: 'ocean', noiseGain: 0.06,
+    toneGain: 0.22, filterFreq: 500, waveform: 'sine', breathing: true },
+  // 3 · Safe Containment · 528Hz · pink noise
+  { beatFreq: null, baseFreq: 528, noiseType: 'pink', noiseGain: 0.07,
+    toneGain: 0.14, filterFreq: 700, waveform: 'sine' },
+  // 4 · Deep Sleep Drift · Delta 2Hz · 256Hz base
+  { beatFreq: 2, baseFreq: 256, noiseType: 'brown', noiseGain: 0.06,
+    toneGain: 0.14, filterFreq: 300, waveform: 'sine' },
+];
+
+const state = SOUNDS.map((s, i) => ({
+  playing: false, nodes: null,
+  duration: [120, 180, 120, 300, 1800][i],
+  elapsed: 0, interval: null, volume: i === 4 ? 0.4 : 0.5
+}));
+
+// ── NOISE GENERATORS ────────────────────────────────────────────
+function makePinkNoise(ctx) {
+  const bufSize = ctx.sampleRate * 2;
+  const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+  for (let i = 0; i < bufSize; i++) {
+    const w = Math.random() * 2 - 1;
+    b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+    b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+    b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+    data[i] = (b0+b1+b2+b3+b4+b5+b6+w*0.5362) * 0.11;
+    b6 = w * 0.115926;
+  }
+  const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; return src;
+}
+
+function makeBrownNoise(ctx) {
+  const bufSize = ctx.sampleRate * 2;
+  const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < bufSize; i++) {
+    const w = Math.random() * 2 - 1;
+    last = (last + 0.02 * w) / 1.02;
+    data[i] = last * 3.5;
+  }
+  const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; return src;
+}
+
+function makeOceanNoise(ctx) {
+  // Modulated pink noise simulating waves
+  const src = makePinkNoise(ctx);
+  return src;
+}
+
+// ── BINAURAL BEAT ENGINE ────────────────────────────────────────
+function createBinaural(ctx, baseFreq, beatFreq, gainVal) {
+  const merger = ctx.createChannelMerger(2);
+  const splitter = ctx.createChannelSplitter(2);
+  const gainNode = ctx.createGain(); gainNode.gain.value = gainVal;
+
+  const oscL = ctx.createOscillator();
+  const oscR = ctx.createOscillator();
+  oscL.type = oscR.type = 'sine';
+  oscL.frequency.value = baseFreq;
+  oscR.frequency.value = baseFreq + beatFreq;
+
+  const glL = ctx.createGain(); glL.gain.value = 1;
+  const glR = ctx.createGain(); glR.gain.value = 1;
+  oscL.connect(glL); glL.connect(merger, 0, 0);
+  oscR.connect(glR); glR.connect(merger, 0, 1);
+  merger.connect(gainNode);
+
+  oscL.start(); oscR.start();
+  return { node: gainNode, stop: () => { oscL.stop(); oscR.stop(); } };
+}
+
+// ── BREATHING PACER ─────────────────────────────────────────────
+function createBreathPacer(ctx, baseFreq, gainVal) {
+  const osc = ctx.createOscillator();
+  const gainNode = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = baseFreq;
+  gainNode.gain.value = 0;
+  osc.connect(gainNode);
+  osc.start();
+
+  // 4-7-8 pattern: inhale 4s, hold 7s, exhale 8s = 19s cycle
+  function breathCycle() {
+    const now = ctx.currentTime;
+    const g = gainNode.gain;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(0, now);
+    g.linearRampToValueAtTime(gainVal, now + 4);       // inhale 4s
+    g.setValueAtTime(gainVal, now + 4);                // hold 7s
+    g.setValueAtTime(gainVal, now + 11);
+    g.exponentialRampToValueAtTime(0.001, now + 19);   // exhale 8s
+    g.setValueAtTime(0, now + 19);
+  }
+  breathCycle();
+  const breathInterval = setInterval(breathCycle, 19000);
+  return { node: gainNode, stop: () => { osc.stop(); clearInterval(breathInterval); } };
+}
+
+// ── START / STOP ────────────────────────────────────────────────
+function startSound(idx) {
+  const ctx = getCtx();
+  const s = SOUNDS[idx];
+  const st = state[idx];
+  const masterGain = ctx.createGain();
+  masterGain.gain.value = st.volume;
+  masterGain.connect(ctx.destination);
+
+  let tonePart = null;
+  if (s.breathing) {
+    tonePart = createBreathPacer(ctx, s.baseFreq, s.toneGain);
+  } else if (s.beatFreq) {
+    tonePart = createBinaural(ctx, s.baseFreq, s.beatFreq, s.toneGain);
+  } else {
+    // Pure tone
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = s.baseFreq;
+    g.gain.value = s.toneGain;
+    osc.connect(g);
+    osc.start();
+    tonePart = { node: g, stop: () => osc.stop() };
+  }
+  tonePart.node.connect(masterGain);
+
+  // Noise layer
+  const noiseSrc = s.noiseType === 'brown' ? makeBrownNoise(ctx)
+                 : s.noiseType === 'ocean'  ? makeOceanNoise(ctx)
+                 : makePinkNoise(ctx);
+  const noiseFilter = ctx.createBiquadFilter();
+  noiseFilter.type = 'lowpass';
+  noiseFilter.frequency.value = s.filterFreq;
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.value = s.noiseGain;
+  noiseSrc.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(masterGain);
+  noiseSrc.start();
+
+  // Ocean wave modulation for ocean noise
+  if (s.noiseType === 'ocean') {
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    lfo.frequency.value = 0.1; lfoGain.gain.value = 0.03;
+    lfo.connect(lfoGain); lfoGain.connect(noiseGain.gain);
+    lfo.start();
+    tonePart._lfo = { osc: lfo, stop: () => lfo.stop() };
+  }
+
+  st.nodes = {
+    master: masterGain, tone: tonePart,
+    noise: noiseSrc, noiseGain,
+    stop() {
+      tonePart.stop();
+      if (tonePart._lfo) tonePart._lfo.stop();
+      noiseSrc.stop();
+    }
+  };
+
+  // Fade in
+  masterGain.gain.setValueAtTime(0, ctx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(st.volume, ctx.currentTime + 1.5);
+}
+
+function stopSound(idx) {
+  const st = state[idx];
+  if (!st.nodes) return;
+  const ctx = getCtx();
+  st.nodes.master.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2);
+  setTimeout(() => { try { st.nodes.stop(); } catch(e){} st.nodes = null; }, 1300);
+  clearInterval(st.interval); st.interval = null; st.elapsed = 0;
+  document.getElementById('timer' + idx).textContent = '0:00';
+}
+
+function toggleSound(idx) {
+  const st = state[idx];
+  if (st.playing) {
+    st.playing = false;
+    stopSound(idx);
+    document.getElementById('btn' + idx).innerHTML = '▶';
+    document.getElementById('card' + idx).classList.remove('playing');
+  } else {
+    st.playing = true;
+    startSound(idx);
+    document.getElementById('btn' + idx).innerHTML = '⏸';
+    document.getElementById('card' + idx).classList.add('playing');
+    startTimer(idx);
+  }
+}
+
+function startTimer(idx) {
+  const st = state[idx];
+  clearInterval(st.interval);
+  st.elapsed = 0;
+  st.interval = setInterval(() => {
+    st.elapsed++;
+    const m = Math.floor(st.elapsed / 60);
+    const s = st.elapsed % 60;
+    document.getElementById('timer' + idx).textContent =
+      m + ':' + String(s).padStart(2, '0');
+    if (st.duration > 0 && st.elapsed >= st.duration) {
+      toggleSound(idx);
+    }
+  }, 1000);
+}
+
+function setVolume(idx, val) {
+  state[idx].volume = parseFloat(val);
+  if (state[idx].nodes) {
+    const ctx = getCtx();
+    state[idx].nodes.master.gain.setTargetAtTime(state[idx].volume, ctx.currentTime, 0.05);
+  }
+}
+
+function setDuration(idx, minutes, btnEl) {
+  state[idx].duration = minutes * 60;
+  // update chip styling
+  const card = document.getElementById('card' + idx);
+  card.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  if (typeof btnEl === 'string') {} else { btnEl.classList.add('active'); }
+}
+
+// Chip onclick passes 'this' as string from inline handler
+// Fix: delegate via event
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('chip')) {
+    const card = e.target.closest('.sound-card');
+    card.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    e.target.classList.add('active');
+  }
+});
+</script>
+
+</body>
+</html>
